@@ -26,9 +26,15 @@ fondos.
 
 ### Funcionalidades
 
+- **Guía de justificación** — cada transacción muestra un recuadro *"¿Por qué
+  cierra la alerta?"* y cada documento un botón *"¿Por qué se pide?"* que
+  explica qué acredita ese soporte frente a la alerta.
+- **Modo claro / oscuro** — se adapta al sistema y con un botón manual; la
+  preferencia se guarda en el navegador.
 - Búsqueda con acento-insensible por transacción o por documento.
 - Interfaz de 3 pasos, responsiva (escritorio y móvil).
-- Generación de constancia con datos del cliente, checklist y espacios de firma.
+- Generación de constancia con datos del cliente, checklist, justificaciones y
+  espacios de firma.
 - Datos de la guía centralizados en `js/data.js` (fácil de mantener/ampliar).
 
 ### Estructura

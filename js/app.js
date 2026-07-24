@@ -23,13 +23,14 @@
   const $buscador = document.getElementById("buscador");
   const $btnReset = document.getElementById("btn-reset");
   const $btnImprimir = document.getElementById("btn-imprimir");
+  const $btnTema = document.getElementById("btn-tema");
 
   /* ---------------- Utilidades ---------------- */
   function normalizar(txt) {
     return (txt || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[̀-ͯ]/g, "");
   }
 
   function resaltar(texto, termino) {
@@ -55,6 +56,48 @@
 
   function getServicio(id) {
     return data.find((s) => s.id === id) || null;
+  }
+
+  // Normaliza un documento a { nombre, porque } (compatibilidad con strings).
+  function docObj(doc) {
+    return typeof doc === "string" ? { nombre: doc, porque: "" } : doc;
+  }
+
+  /* ---------------- Tema (claro / oscuro) ---------------- */
+  function aplicarTema(tema) {
+    document.documentElement.setAttribute("data-theme", tema);
+    if ($btnTema) {
+      const oscuro = tema === "dark";
+      $btnTema.textContent = oscuro ? "☀️" : "🌙";
+      $btnTema.setAttribute(
+        "aria-label",
+        oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+      );
+      $btnTema.title = oscuro ? "Modo claro" : "Modo oscuro";
+    }
+  }
+
+  function temaInicial() {
+    try {
+      const guardado = localStorage.getItem("pc-tema");
+      if (guardado === "light" || guardado === "dark") return guardado;
+    } catch (e) {
+      /* almacenamiento no disponible */
+    }
+    const prefiereOscuro =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return prefiereOscuro ? "dark" : "light";
+  }
+
+  function alternarTema() {
+    const actual = document.documentElement.getAttribute("data-theme") || "light";
+    const nuevo = actual === "dark" ? "light" : "dark";
+    aplicarTema(nuevo);
+    try {
+      localStorage.setItem("pc-tema", nuevo);
+    } catch (e) {
+      /* ignorar */
+    }
   }
 
   /* ---------------- Render: Servicios ---------------- */
@@ -92,7 +135,7 @@
       .filter(({ t }) => {
         if (!q) return true;
         if (normalizar(t.detalle).includes(q)) return true;
-        return t.documentos.some((d) => normalizar(d).includes(q));
+        return t.documentos.some((d) => normalizar(docObj(d).nombre).includes(q));
       });
 
     if (items.length === 0) {
@@ -130,13 +173,31 @@
     $clienteBox.hidden = false;
     $docActions.hidden = false;
 
+    const motivoHtml = trans.motivo
+      ? `<div class="motivo-alerta">
+           <span class="motivo-icono" aria-hidden="true">💡</span>
+           <div>
+             <strong>¿Por qué cierra la alerta?</strong>
+             <p>${escapeHtml(trans.motivo)}</p>
+           </div>
+         </div>`
+      : "";
+
     const listaHtml = trans.documentos
-      .map((doc, idx) => {
+      .map((raw, idx) => {
+        const doc = docObj(raw);
         const marcado = marcados.has(idx);
+        const porqueHtml = doc.porque
+          ? `<button type="button" class="doc-porque-btn" data-porque="${idx}" aria-expanded="false">¿Por qué se pide?</button>
+             <p class="doc-porque" id="porque-${idx}" hidden>${escapeHtml(doc.porque)}</p>`
+          : "";
         return `
           <li class="doc-item ${marcado ? "marcado" : ""}" data-idx="${idx}">
             <input type="checkbox" ${marcado ? "checked" : ""} aria-label="Marcar documento" />
-            <span>${escapeHtml(doc)}</span>
+            <div class="doc-cuerpo">
+              <span class="doc-nombre">${escapeHtml(doc.nombre)}</span>
+              ${porqueHtml}
+            </div>
           </li>`;
       })
       .join("");
@@ -146,17 +207,35 @@
         <h3>${escapeHtml(servicio.servicio)}</h3>
         <p>${escapeHtml(trans.detalle)}</p>
       </div>
+      ${motivoHtml}
       <ul class="doc-lista">${listaHtml}</ul>
     `;
 
+    // Marcar/desmarcar al hacer clic en el item (sin interferir con el botón "por qué").
     $docPanel.querySelectorAll(".doc-item").forEach((li) => {
       li.addEventListener("click", (e) => {
+        if (e.target.closest(".doc-porque-btn") || e.target.classList.contains("doc-porque")) {
+          return;
+        }
         const idx = Number(li.dataset.idx);
         if (e.target.tagName !== "INPUT") {
           const chk = li.querySelector("input");
           chk.checked = !chk.checked;
         }
         toggleMarcado(idx, li.querySelector("input").checked);
+      });
+    });
+
+    // Desplegar / ocultar la justificación de cada documento.
+    $docPanel.querySelectorAll(".doc-porque-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = btn.dataset.porque;
+        const p = document.getElementById("porque-" + idx);
+        const abierto = !p.hidden;
+        p.hidden = abierto;
+        btn.setAttribute("aria-expanded", String(!abierto));
+        btn.textContent = abierto ? "¿Por qué se pide?" : "Ocultar";
       });
     });
 
@@ -220,11 +299,23 @@
     });
 
     const filas = trans.documentos
-      .map((doc, idx) => {
+      .map((raw, idx) => {
+        const doc = docObj(raw);
         const check = marcados.has(idx) ? "☑" : "☐";
-        return `<tr><td class="chk">${check}</td><td>${escapeHtml(doc)}</td></tr>`;
+        const porque = doc.porque
+          ? `<div class="porque">${escapeHtml(doc.porque)}</div>`
+          : "";
+        return `<tr><td class="chk">${check}</td><td><strong>${escapeHtml(
+          doc.nombre
+        )}</strong>${porque}</td></tr>`;
       })
       .join("");
+
+    const motivoHtml = trans.motivo
+      ? `<div class="motivo"><strong>¿Por qué cierra la alerta?</strong> ${escapeHtml(
+          trans.motivo
+        )}</div>`
+      : "";
 
     const win = window.open("", "_blank", "width=800,height=900");
     if (!win) {
@@ -239,13 +330,15 @@
         body { font-family: "Segoe UI", Arial, sans-serif; color:#1c2733; padding:40px; }
         h1 { color:#1f4e79; font-size:20px; margin:0 0 4px; }
         .sub { color:#5a6b7b; font-size:13px; margin:0 0 24px; }
-        .datos { width:100%; border-collapse:collapse; margin-bottom:22px; font-size:13px; }
+        .datos { width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13px; }
         .datos td { padding:6px 8px; border:1px solid #d7dee6; }
         .datos td:first-child { background:#eaf1f8; font-weight:600; width:32%; }
+        .motivo { background:#fff8e6; border:1px solid #e7d29a; border-radius:6px; padding:10px 12px; font-size:12.5px; margin-bottom:18px; }
         table.docs { width:100%; border-collapse:collapse; font-size:13px; }
         table.docs th { background:#1f4e79; color:#fff; text-align:left; padding:8px; }
-        table.docs td { border:1px solid #d7dee6; padding:8px; }
+        table.docs td { border:1px solid #d7dee6; padding:8px; vertical-align:top; }
         td.chk { text-align:center; width:40px; font-size:16px; }
+        .porque { color:#5a6b7b; font-size:11.5px; margin-top:3px; }
         .firma { margin-top:60px; display:flex; justify-content:space-between; font-size:12px; color:#5a6b7b; }
         .firma div { width:45%; border-top:1px solid #1c2733; padding-top:6px; text-align:center; }
         .nota { margin-top:30px; font-size:11px; color:#5a6b7b; }
@@ -260,6 +353,7 @@
         <tr><td>Monto</td><td>${escapeHtml(monto)}</td></tr>
         <tr><td>Fecha</td><td>${escapeHtml(fecha)}</td></tr>
       </table>
+      ${motivoHtml}
       <table class="docs">
         <thead><tr><th style="width:40px">✔</th><th>Documentación que debe presentar el cliente</th></tr></thead>
         <tbody>${filas}</tbody>
@@ -280,12 +374,11 @@
   function onBuscar() {
     const q = $buscador.value.trim();
     if (q && !servicioActivo) {
-      // Autoselecciona el primer servicio con coincidencias
       const match = data.find((s) =>
         s.transacciones.some(
           (t) =>
             normalizar(t.detalle).includes(normalizar(q)) ||
-            t.documentos.some((d) => normalizar(d).includes(normalizar(q)))
+            t.documentos.some((d) => normalizar(docObj(d).nombre).includes(normalizar(q)))
         )
       );
       if (match) {
@@ -299,6 +392,7 @@
 
   /* ---------------- Init ---------------- */
   function init() {
+    aplicarTema(temaInicial());
     renderServicios();
     renderTransacciones("");
     renderDocumentacion();
@@ -306,6 +400,7 @@
     $buscador.addEventListener("input", onBuscar);
     $btnReset.addEventListener("click", reset);
     $btnImprimir.addEventListener("click", imprimirConstancia);
+    if ($btnTema) $btnTema.addEventListener("click", alternarTema);
   }
 
   document.addEventListener("DOMContentLoaded", init);
