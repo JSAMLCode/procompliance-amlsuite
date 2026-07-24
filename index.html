@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProCompliance AML Suite · Guía de Documentación de Alertas</title>
+    <meta
+      name="description"
+      content="Guía dinámica para negocios: identifica la documentación que debe presentar el cliente según el tipo de servicio y transacción."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">PC</span>
+        <div class="brand-text">
+          <h1>ProCompliance <span>AML Suite</span></h1>
+          <p>Guía para Negocios · Documentación de Alertas de Clientes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <input
+          type="search"
+          id="buscador"
+          class="search-input"
+          placeholder="Buscar transacción o documento…"
+          autocomplete="off"
+          aria-label="Buscar"
+        />
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Paso 1: Servicios -->
+      <section class="panel" aria-labelledby="titulo-servicios">
+        <div class="panel-head">
+          <span class="step-badge">1</span>
+          <h2 id="titulo-servicios">Tipo de servicio utilizado</h2>
+        </div>
+        <div class="servicios-grid" id="servicios-grid"></div>
+      </section>
+
+      <!-- Paso 2: Transacciones -->
+      <section class="panel" aria-labelledby="titulo-transacciones">
+        <div class="panel-head">
+          <span class="step-badge">2</span>
+          <h2 id="titulo-transacciones">Detalle de la transacción</h2>
+        </div>
+        <div id="transacciones-lista" class="transacciones-lista">
+          <p class="placeholder">Seleccione un tipo de servicio para continuar.</p>
+        </div>
+      </section>
+
+      <!-- Paso 3: Documentación -->
+      <section class="panel panel--doc" aria-labelledby="titulo-documentacion">
+        <div class="panel-head">
+          <span class="step-badge">3</span>
+          <h2 id="titulo-documentacion">Documentación requerida</h2>
+        </div>
+
+        <div class="cliente-box" id="cliente-box" hidden>
+          <div class="field">
+            <label for="cliente-nombre">Cliente</label>
+            <input type="text" id="cliente-nombre" placeholder="Nombre completo" />
+          </div>
+          <div class="field">
+            <label for="cliente-id">Identificación</label>
+            <input type="text" id="cliente-id" placeholder="Cédula / RUC / Pasaporte" />
+          </div>
+          <div class="field">
+            <label for="cliente-monto">Monto de la transacción</label>
+            <input type="text" id="cliente-monto" placeholder="Ej. B/. 15,000.00" />
+          </div>
+        </div>
+
+        <div id="documentacion-panel" class="documentacion-panel">
+          <p class="placeholder">
+            Aquí aparecerá el listado de documentos que debe presentar el cliente.
+          </p>
+        </div>
+
+        <div class="doc-actions" id="doc-actions" hidden>
+          <div class="progreso">
+            <div class="progreso-barra"><span id="progreso-fill"></span></div>
+            <span id="progreso-texto" class="progreso-texto">0 de 0 documentos</span>
+          </div>
+          <div class="botones">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Limpiar</button>
+            <button type="button" class="btn btn-primary" id="btn-imprimir">
+              Imprimir / Guardar constancia
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        ProCompliance AML Suite · Herramienta de apoyo para la gestión de alertas.
+        La documentación aplicable puede variar según la política interna y la
+        normativa vigente.
+      </p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
