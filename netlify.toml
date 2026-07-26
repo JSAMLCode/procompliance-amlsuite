@@ -1,0 +1,5 @@
+# Configuración de despliegue en Netlify
+# Sitio estático: se publica la raíz del repositorio tal cual (sin build).
+[build]
+  publish = "."
+  command = ""
