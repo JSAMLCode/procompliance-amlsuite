@@ -1,86 +1,104 @@
+/* ==========================================================================
+   Identidad de marca inspirada en Banco Pichincha
+   Amarillo Pichincha + Azul marino + blanco.
+   --navy y --amarillo se mantienen como colores de marca constantes;
+   el resto de tokens se adaptan a claro/oscuro.
+   ========================================================================== */
 :root {
-  --azul: #1f4e79;
-  --azul-claro: #2e6da4;
-  --azul-suave: #eaf1f8;
-  --dorado: #c8a45c;
-  --texto: #1c2733;
-  --texto-suave: #5a6b7b;
-  --borde: #d7dee6;
-  --fondo: #f4f6f9;
+  --navy: #0e2148;       /* azul marino de marca (bandas/insignias) */
+  --amarillo: #ffd200;   /* amarillo Pichincha (CTA/acentos) */
+  --amarillo-2: #e6bd00; /* amarillo profundo (hover/bordes) */
+  --azul: #0e2148;       /* texto de acento / títulos */
+  --azul-claro: #1b3a6b;
+  --azul-suave: #eaf0fa; /* tinte navy para chips/estado activo */
+  --dorado: #ffd200;
+  --texto: #16233b;
+  --texto-suave: #5b6b82;
+  --borde: #dce3ed;
+  --fondo: #f5f7fb;
   --blanco: #ffffff;
-  --panel: #ffffff;      /* superficie de tarjetas */
-  --panel-2: #fafbfd;    /* superficie sutil (items/acciones) */
-  --hover: #f2f6fb;      /* fondo al pasar el cursor */
-  --verde: #2e7d51;
-  --mark-bg: #fdeec2;    /* resaltado de búsqueda */
-  --aviso-bg: #fff8e6;   /* callout de justificación */
-  --aviso-borde: #e7d29a;
-  --sombra: 0 1px 3px rgba(16, 34, 54, 0.08), 0 6px 20px rgba(16, 34, 54, 0.06);
+  --panel: #ffffff;
+  --panel-2: #f8fafd;
+  --hover: #eef3fb;
+  --verde: #1f9d63;      /* verde semántico (checklist completado) */
+  --mark-bg: #ffe97a;    /* resaltado de búsqueda (amarillo) */
+  --aviso-bg: #fff8dd;   /* callout de justificación (amarillo tenue) */
+  --aviso-borde: #ffe485;
+  --sombra: 0 1px 3px rgba(14, 33, 72, 0.08), 0 6px 20px rgba(14, 33, 72, 0.07);
   --radio: 12px;
 }
 
 /* ---------- Modo oscuro (sistema) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --azul: #4a90d9;
-    --azul-claro: #6aa9e6;
-    --azul-suave: #1a2a3c;
-    --dorado: #d9b978;
-    --texto: #e6edf5;
-    --texto-suave: #9fb0c2;
-    --borde: #2c3a4a;
-    --fondo: #0f1620;
-    --blanco: #16202c;
-    --panel: #16202c;
-    --panel-2: #1a2531;
-    --hover: #1f2c3a;
-    --verde: #4bbd82;
+    --navy: #0e2148;
+    --amarillo: #ffd836;
+    --amarillo-2: #e6bd00;
+    --azul: #86a9de;
+    --azul-claro: #a6c2ec;
+    --azul-suave: #172741;
+    --dorado: #ffd836;
+    --texto: #e9f0f8;
+    --texto-suave: #9db0c6;
+    --borde: #26344a;
+    --fondo: #0b1220;
+    --blanco: #111c2e;
+    --panel: #111c2e;
+    --panel-2: #16233b;
+    --hover: #1c2c44;
+    --verde: #45c07f;
     --mark-bg: #5a4a1e;
-    --aviso-bg: #23200f;
+    --aviso-bg: #2a2612;
     --aviso-borde: #4a411f;
-    --sombra: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
   }
 }
 
 /* ---------- Overrides por toggle (ganan sobre el sistema) ---------- */
 :root[data-theme="light"] {
-  --azul: #1f4e79;
-  --azul-claro: #2e6da4;
-  --azul-suave: #eaf1f8;
-  --dorado: #c8a45c;
-  --texto: #1c2733;
-  --texto-suave: #5a6b7b;
-  --borde: #d7dee6;
-  --fondo: #f4f6f9;
+  --navy: #0e2148;
+  --amarillo: #ffd200;
+  --amarillo-2: #e6bd00;
+  --azul: #0e2148;
+  --azul-claro: #1b3a6b;
+  --azul-suave: #eaf0fa;
+  --dorado: #ffd200;
+  --texto: #16233b;
+  --texto-suave: #5b6b82;
+  --borde: #dce3ed;
+  --fondo: #f5f7fb;
   --blanco: #ffffff;
   --panel: #ffffff;
-  --panel-2: #fafbfd;
-  --hover: #f2f6fb;
-  --verde: #2e7d51;
-  --mark-bg: #fdeec2;
-  --aviso-bg: #fff8e6;
-  --aviso-borde: #e7d29a;
-  --sombra: 0 1px 3px rgba(16, 34, 54, 0.08), 0 6px 20px rgba(16, 34, 54, 0.06);
+  --panel-2: #f8fafd;
+  --hover: #eef3fb;
+  --verde: #1f9d63;
+  --mark-bg: #ffe97a;
+  --aviso-bg: #fff8dd;
+  --aviso-borde: #ffe485;
+  --sombra: 0 1px 3px rgba(14, 33, 72, 0.08), 0 6px 20px rgba(14, 33, 72, 0.07);
 }
 
 :root[data-theme="dark"] {
-  --azul: #4a90d9;
-  --azul-claro: #6aa9e6;
-  --azul-suave: #1a2a3c;
-  --dorado: #d9b978;
-  --texto: #e6edf5;
-  --texto-suave: #9fb0c2;
-  --borde: #2c3a4a;
-  --fondo: #0f1620;
-  --blanco: #16202c;
-  --panel: #16202c;
-  --panel-2: #1a2531;
-  --hover: #1f2c3a;
-  --verde: #4bbd82;
+  --navy: #0e2148;
+  --amarillo: #ffd836;
+  --amarillo-2: #e6bd00;
+  --azul: #86a9de;
+  --azul-claro: #a6c2ec;
+  --azul-suave: #172741;
+  --dorado: #ffd836;
+  --texto: #e9f0f8;
+  --texto-suave: #9db0c6;
+  --borde: #26344a;
+  --fondo: #0b1220;
+  --blanco: #111c2e;
+  --panel: #111c2e;
+  --panel-2: #16233b;
+  --hover: #1c2c44;
+  --verde: #45c07f;
   --mark-bg: #5a4a1e;
-  --aviso-bg: #23200f;
+  --aviso-bg: #2a2612;
   --aviso-borde: #4a411f;
-  --sombra: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -103,8 +121,9 @@ body {
   gap: 1rem;
   flex-wrap: wrap;
   padding: 0.9rem 1.6rem;
-  background: linear-gradient(120deg, var(--azul), var(--azul-claro));
+  background: linear-gradient(120deg, var(--navy), #1b3a6b);
   color: #fff;
+  border-bottom: 3px solid var(--amarillo);
   box-shadow: var(--sombra);
   position: sticky;
   top: 0;
@@ -123,9 +142,9 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  font-weight: 700;
+  background: var(--amarillo);
+  color: var(--navy);
+  font-weight: 800;
   letter-spacing: 0.5px;
 }
 
@@ -136,8 +155,8 @@ body {
 }
 
 .brand-text h1 span {
-  color: var(--dorado);
-  font-weight: 600;
+  color: var(--amarillo);
+  font-weight: 700;
 }
 
 .brand-text p {
@@ -212,10 +231,10 @@ body {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--azul);
-  color: #fff;
+  background: var(--amarillo);
+  color: var(--navy);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 800;
   flex: none;
 }
 
@@ -271,7 +290,7 @@ body {
 .servicio-count {
   margin-left: auto;
   font-size: 0.72rem;
-  background: var(--azul);
+  background: var(--navy);
   color: #fff;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
@@ -324,7 +343,7 @@ body {
 }
 
 .transaccion-item.activo .transaccion-num {
-  background: var(--azul);
+  background: var(--navy);
   color: #fff;
 }
 
@@ -484,12 +503,12 @@ body {
 }
 
 .btn-primary {
-  background: var(--azul);
-  color: #fff;
+  background: var(--amarillo);
+  color: var(--navy);
 }
 
 .btn-primary:hover {
-  background: var(--azul-claro);
+  background: var(--amarillo-2);
 }
 
 .btn-ghost {
@@ -643,18 +662,19 @@ body {
 
   /* Forzar tema claro legible al imprimir */
   :root {
-    --texto: #1c2733;
-    --texto-suave: #5a6b7b;
-    --azul: #1f4e79;
-    --azul-suave: #eaf1f8;
+    --texto: #16233b;
+    --texto-suave: #5b6b82;
+    --navy: #0e2148;
+    --azul: #0e2148;
+    --azul-suave: #eaf0fa;
     --panel: #fff;
-    --aviso-bg: #fff8e6;
-    --aviso-borde: #e7d29a;
+    --aviso-bg: #fff8dd;
+    --aviso-borde: #ffe485;
   }
 
   body {
     background: #fff;
-    color: #1c2733;
+    color: #16233b;
   }
 
   .doc-porque {

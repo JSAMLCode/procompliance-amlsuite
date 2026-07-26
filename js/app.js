@@ -327,24 +327,27 @@
       <!DOCTYPE html><html lang="es"><head><meta charset="utf-8" />
       <title>Constancia de documentación</title>
       <style>
-        body { font-family: "Segoe UI", Arial, sans-serif; color:#1c2733; padding:40px; }
-        h1 { color:#1f4e79; font-size:20px; margin:0 0 4px; }
-        .sub { color:#5a6b7b; font-size:13px; margin:0 0 24px; }
+        body { font-family: "Segoe UI", Arial, sans-serif; color:#16233b; padding:40px; }
+        .marca { border-top:4px solid #ffd200; padding-top:14px; }
+        h1 { color:#0e2148; font-size:20px; margin:0 0 4px; }
+        .sub { color:#5b6b82; font-size:13px; margin:0 0 24px; }
         .datos { width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13px; }
-        .datos td { padding:6px 8px; border:1px solid #d7dee6; }
-        .datos td:first-child { background:#eaf1f8; font-weight:600; width:32%; }
-        .motivo { background:#fff8e6; border:1px solid #e7d29a; border-radius:6px; padding:10px 12px; font-size:12.5px; margin-bottom:18px; }
+        .datos td { padding:6px 8px; border:1px solid #dce3ed; }
+        .datos td:first-child { background:#eaf0fa; font-weight:600; width:32%; }
+        .motivo { background:#fff8dd; border:1px solid #ffe485; border-radius:6px; padding:10px 12px; font-size:12.5px; margin-bottom:18px; }
         table.docs { width:100%; border-collapse:collapse; font-size:13px; }
-        table.docs th { background:#1f4e79; color:#fff; text-align:left; padding:8px; }
-        table.docs td { border:1px solid #d7dee6; padding:8px; vertical-align:top; }
+        table.docs th { background:#0e2148; color:#fff; text-align:left; padding:8px; }
+        table.docs td { border:1px solid #dce3ed; padding:8px; vertical-align:top; }
         td.chk { text-align:center; width:40px; font-size:16px; }
-        .porque { color:#5a6b7b; font-size:11.5px; margin-top:3px; }
-        .firma { margin-top:60px; display:flex; justify-content:space-between; font-size:12px; color:#5a6b7b; }
-        .firma div { width:45%; border-top:1px solid #1c2733; padding-top:6px; text-align:center; }
-        .nota { margin-top:30px; font-size:11px; color:#5a6b7b; }
+        .porque { color:#5b6b82; font-size:11.5px; margin-top:3px; }
+        .firma { margin-top:60px; display:flex; justify-content:space-between; font-size:12px; color:#5b6b82; }
+        .firma div { width:45%; border-top:1px solid #16233b; padding-top:6px; text-align:center; }
+        .nota { margin-top:30px; font-size:11px; color:#5b6b82; }
       </style></head><body>
+      <div class="marca">
       <h1>Constancia de Documentación de Alerta</h1>
       <p class="sub">ProCompliance AML Suite · Guía para Negocios</p>
+      </div>
       <table class="datos">
         <tr><td>Cliente</td><td>${escapeHtml(nombre)}</td></tr>
         <tr><td>Identificación</td><td>${escapeHtml(ident)}</td></tr>
