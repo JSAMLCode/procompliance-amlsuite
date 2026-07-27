@@ -346,7 +346,7 @@
       </style></head><body>
       <div class="marca">
       <h1>Constancia de Documentación de Alerta</h1>
-      <p class="sub">ProCompliance AML Suite · Guía para Negocios</p>
+      <p class="sub">Banco Pichincha Panamá AML Suite · Guía para Negocios</p>
       </div>
       <table class="datos">
         <tr><td>Cliente</td><td>${escapeHtml(nombre)}</td></tr>
