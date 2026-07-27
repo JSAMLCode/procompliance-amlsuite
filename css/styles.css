@@ -1,0 +1,705 @@
+/* ==========================================================================
+   Identidad de marca inspirada en Banco Pichincha
+   Amarillo Pichincha + Azul marino + blanco.
+   --navy y --amarillo se mantienen como colores de marca constantes;
+   el resto de tokens se adaptan a claro/oscuro.
+   ========================================================================== */
+:root {
+  --navy: #0e2148;       /* azul marino de marca (bandas/insignias) */
+  --amarillo: #ffd200;   /* amarillo Pichincha (CTA/acentos) */
+  --amarillo-2: #e6bd00; /* amarillo profundo (hover/bordes) */
+  --azul: #0e2148;       /* texto de acento / títulos */
+  --azul-claro: #1b3a6b;
+  --azul-suave: #eaf0fa; /* tinte navy para chips/estado activo */
+  --dorado: #ffd200;
+  --texto: #16233b;
+  --texto-suave: #5b6b82;
+  --borde: #dce3ed;
+  --fondo: #f5f7fb;
+  --blanco: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f8fafd;
+  --hover: #eef3fb;
+  --verde: #1f9d63;      /* verde semántico (checklist completado) */
+  --mark-bg: #ffe97a;    /* resaltado de búsqueda (amarillo) */
+  --aviso-bg: #fff8dd;   /* callout de justificación (amarillo tenue) */
+  --aviso-borde: #ffe485;
+  --sombra: 0 1px 3px rgba(14, 33, 72, 0.08), 0 6px 20px rgba(14, 33, 72, 0.07);
+  --radio: 12px;
+}
+
+/* ---------- Modo oscuro (sistema) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy: #0e2148;
+    --amarillo: #ffd836;
+    --amarillo-2: #e6bd00;
+    --azul: #86a9de;
+    --azul-claro: #a6c2ec;
+    --azul-suave: #172741;
+    --dorado: #ffd836;
+    --texto: #e9f0f8;
+    --texto-suave: #9db0c6;
+    --borde: #26344a;
+    --fondo: #0b1220;
+    --blanco: #111c2e;
+    --panel: #111c2e;
+    --panel-2: #16233b;
+    --hover: #1c2c44;
+    --verde: #45c07f;
+    --mark-bg: #5a4a1e;
+    --aviso-bg: #2a2612;
+    --aviso-borde: #4a411f;
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ---------- Overrides por toggle (ganan sobre el sistema) ---------- */
+:root[data-theme="light"] {
+  --navy: #0e2148;
+  --amarillo: #ffd200;
+  --amarillo-2: #e6bd00;
+  --azul: #0e2148;
+  --azul-claro: #1b3a6b;
+  --azul-suave: #eaf0fa;
+  --dorado: #ffd200;
+  --texto: #16233b;
+  --texto-suave: #5b6b82;
+  --borde: #dce3ed;
+  --fondo: #f5f7fb;
+  --blanco: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f8fafd;
+  --hover: #eef3fb;
+  --verde: #1f9d63;
+  --mark-bg: #ffe97a;
+  --aviso-bg: #fff8dd;
+  --aviso-borde: #ffe485;
+  --sombra: 0 1px 3px rgba(14, 33, 72, 0.08), 0 6px 20px rgba(14, 33, 72, 0.07);
+}
+
+:root[data-theme="dark"] {
+  --navy: #0e2148;
+  --amarillo: #ffd836;
+  --amarillo-2: #e6bd00;
+  --azul: #86a9de;
+  --azul-claro: #a6c2ec;
+  --azul-suave: #172741;
+  --dorado: #ffd836;
+  --texto: #e9f0f8;
+  --texto-suave: #9db0c6;
+  --borde: #26344a;
+  --fondo: #0b1220;
+  --blanco: #111c2e;
+  --panel: #111c2e;
+  --panel-2: #16233b;
+  --hover: #1c2c44;
+  --verde: #45c07f;
+  --mark-bg: #5a4a1e;
+  --aviso-bg: #2a2612;
+  --aviso-borde: #4a411f;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.6rem;
+  background: linear-gradient(120deg, var(--navy), #1b3a6b);
+  color: #fff;
+  border-bottom: 3px solid var(--amarillo);
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brand-text h1 span {
+  color: var(--amarillo);
+  font-weight: 700;
+}
+
+.brand-text p {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.search-input {
+  width: min(320px, 60vw);
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.search-input:focus {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.4fr;
+  gap: 1.1rem;
+  padding: 1.4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--azul-suave);
+  border-bottom: 1px solid var(--borde);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--azul);
+}
+
+.step-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex: none;
+}
+
+/* ---------- Servicios ---------- */
+.servicios-grid {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.servicio-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--panel);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.servicio-card:hover {
+  border-color: var(--azul-claro);
+  transform: translateY(-1px);
+  box-shadow: var(--sombra);
+}
+
+.servicio-card.activo {
+  border-color: var(--azul);
+  background: var(--azul-suave);
+  box-shadow: inset 0 0 0 1px var(--azul);
+}
+
+.servicio-icono {
+  font-size: 1.5rem;
+  flex: none;
+}
+
+.servicio-info strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+.servicio-info small {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+}
+
+.servicio-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  flex: none;
+}
+
+/* ---------- Transacciones ---------- */
+.transacciones-lista {
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.transaccion-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--panel);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  font-size: 0.9rem;
+}
+
+.transaccion-item:hover {
+  border-color: var(--azul-claro);
+  background: var(--hover);
+}
+
+.transaccion-item.activo {
+  border-color: var(--azul);
+  background: var(--azul-suave);
+}
+
+.transaccion-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--azul-suave);
+  color: var(--azul);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.transaccion-item.activo .transaccion-num {
+  background: var(--navy);
+  color: #fff;
+}
+
+.transaccion-item mark {
+  background: var(--mark-bg);
+  color: inherit;
+  border-radius: 3px;
+}
+
+/* ---------- Documentación ---------- */
+.cliente-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  padding: 1rem;
+  border-bottom: 1px dashed var(--borde);
+}
+
+.field label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--texto-suave);
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(46, 109, 164, 0.12);
+}
+
+.documentacion-panel {
+  padding: 1rem;
+}
+
+.doc-header {
+  margin-bottom: 0.8rem;
+}
+
+.doc-header h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+  color: var(--azul);
+}
+
+.doc-header p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+.doc-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.doc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.doc-item:hover {
+  background: var(--hover);
+}
+
+.doc-item input {
+  margin-top: 0.15rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde);
+  flex: none;
+  cursor: pointer;
+}
+
+.doc-item span {
+  font-size: 0.9rem;
+}
+
+.doc-item.marcado span {
+  color: var(--verde);
+  text-decoration: line-through;
+  text-decoration-color: rgba(46, 125, 81, 0.5);
+}
+
+/* ---------- Acciones / progreso ---------- */
+.doc-actions {
+  padding: 1rem;
+  border-top: 1px solid var(--borde);
+  background: var(--panel-2);
+}
+
+.progreso {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.progreso-barra {
+  flex: 1;
+  height: 8px;
+  background: var(--borde);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progreso-barra span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--verde), #43a06b);
+  transition: width 0.25s ease;
+}
+
+.progreso-texto {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.botones {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--amarillo);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: var(--amarillo-2);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--texto-suave);
+}
+
+.btn-ghost:hover {
+  border-color: var(--azul-claro);
+  color: var(--azul);
+}
+
+.placeholder {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  margin: 0;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  padding: 1.2rem 1.6rem 2rem;
+  text-align: center;
+}
+
+.app-footer p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 0.76rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Header: acciones y toggle de tema ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-tema {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex: none;
+}
+
+.btn-tema:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- Callout: por qué cierra la alerta ---------- */
+.motivo-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--aviso-bg);
+  border: 1px solid var(--aviso-borde);
+  border-radius: 9px;
+}
+
+.motivo-alerta .motivo-icono {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  flex: none;
+}
+
+.motivo-alerta strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--texto);
+  margin-bottom: 0.15rem;
+}
+
+.motivo-alerta p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--texto-suave);
+  line-height: 1.45;
+}
+
+/* ---------- Documento: cuerpo y justificación ---------- */
+.doc-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.doc-nombre {
+  font-size: 0.9rem;
+}
+
+.doc-item.marcado .doc-nombre {
+  color: var(--verde);
+  text-decoration: line-through;
+  text-decoration-color: rgba(46, 125, 81, 0.5);
+}
+
+.doc-porque-btn {
+  align-self: flex-start;
+  padding: 0.1rem 0;
+  background: none;
+  border: none;
+  color: var(--azul-claro);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doc-porque-btn:hover {
+  color: var(--azul);
+}
+
+.doc-porque {
+  margin: 0.15rem 0 0;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+  background: var(--azul-suave);
+  border-radius: 7px;
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+  .app-header,
+  .app-footer,
+  #servicios-grid,
+  #transacciones-lista,
+  .doc-actions,
+  .panel-head,
+  .search-input,
+  .doc-porque-btn {
+    display: none !important;
+  }
+
+  /* Forzar tema claro legible al imprimir */
+  :root {
+    --texto: #16233b;
+    --texto-suave: #5b6b82;
+    --navy: #0e2148;
+    --azul: #0e2148;
+    --azul-suave: #eaf0fa;
+    --panel: #fff;
+    --aviso-bg: #fff8dd;
+    --aviso-borde: #ffe485;
+  }
+
+  body {
+    background: #fff;
+    color: #16233b;
+  }
+
+  .doc-porque {
+    display: block !important;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+  .panel {
+    border: none;
+    box-shadow: none;
+  }
+
+  .panel:not(.panel--doc) {
+    display: none;
+  }
+
+  .doc-item input {
+    -webkit-appearance: checkbox;
+    appearance: checkbox;
+  }
+}
